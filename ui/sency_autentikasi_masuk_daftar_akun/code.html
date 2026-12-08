@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Masuk — Sency</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#bb5267",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#4d4547",
+            "surface-variant": "#e4e2e2",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#00210b",
+            "surface-container-highest": "#e4e2e2",
+            "surface-container-high": "#eae7e7",
+            "on-tertiary-fixed-variant": "#005226",
+            "surface-dim": "#dcd9d9",
+            "on-error": "#ffffff",
+            "outline-variant": "#dbc0c3",
+            "on-secondary-container": "#6c6265",
+            "surface": "#fcf9f9",
+            "inverse-surface": "#303031",
+            "primary": "#9c3a4f",
+            "primary-fixed": "#ffd9dd",
+            "tertiary-container": "#1f8546",
+            "secondary-container": "#eddfe2",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#d0c3c6",
+            "surface-bright": "#fcf9f9",
+            "primary-fixed-dim": "#ffb2bd",
+            "on-tertiary-container": "#f7fff3",
+            "tertiary-fixed": "#96f8ab",
+            "outline": "#887274",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f9",
+            "secondary": "#655c5f",
+            "on-background": "#1b1b1c",
+            "secondary-fixed": "#eddfe2",
+            "on-primary-fixed": "#400013",
+            "on-primary-container": "#fffbff",
+            "tertiary": "#006b33",
+            "surface-container": "#f0eded",
+            "surface-container-low": "#f6f3f3",
+            "inverse-primary": "#ffb2bd",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#80253b",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#9f3c52",
+            "tertiary-fixed-dim": "#7adb91",
+            "on-surface-variant": "#554244",
+            "on-surface": "#1b1b1c",
+            "on-secondary-fixed": "#201a1c",
+            "inverse-on-surface": "#f3f0f0",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex items-center justify-center p-4 md:p-8 antialiased">
+<main class="w-full max-w-[1040px] bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+<!-- Left Panel: Brand, Illustration & Privacy Note -->
+<section class="md:col-span-6 bg-primary-fixed/40 border-b md:border-b-0 md:border-r border-outline-variant p-8 lg:p-10 flex flex-col justify-between gap-8">
+<!-- Brand Mark -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-primary block">Sency</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Cycle &amp; Symptom Tracker</span>
+</div>
+</div>
+<!-- Illustration & Headline -->
+<div class="flex flex-col items-center text-center md:items-start md:text-left gap-6 my-auto">
+<div class="w-full flex justify-center">
+<img class="w-full max-w-[260px] h-52 object-contain rounded-xl" data-alt="A minimalist flat vector wellness and cycle calendar illustration on a soft warm blush background. Features a clean rounded monthly calendar card with gentle dusty rose circular date markers, soft organic botanical leaves, and calm geometric shapes. The color palette uses warm off-white, soft blush pink, and muted dusty rose accents, evoking a serene, private, and empathetic personal health atmosphere in a modern light-mode UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0Uaa2Gl4f3Um5pG6qa7afkf83XQPvaAujDdZM6tQ8SaMKFIc6YxHkeIj_epmU63vVJwHpt6P2C9n2hlp4C8xG6AL00gbvP5MXFDb1fyNEnkpa5jNAoESrgQlnqztZhsQreis4Bxr1PiUl0pgmwf_rt04CDtaG3X0e4OAbhLFLNjpFghszhN3b7-iJsiE8zjqwOBUqn6ae_CUv_TurdKRnJWrt2ZPhMf9LlKtg90WT"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">
+          Pantau Siklus &amp; Kondisi Tubuhmu Secara Mandiri
+        </h1>
+</div>
+<!-- Privacy Note Box -->
+<div class="bg-surface-container-lowest/90 border border-outline-variant rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary shrink-0 mt-0.5">lock</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Seluruh catatan disimpan secara lokal di database akun Anda dan terpisah antar pengguna. Tidak ada data dikirim ke luar perangkat.
+        </p>
+</div>
+</section>
+<!-- Right Panel: Authentication Form -->
+<section class="md:col-span-6 bg-surface-container-lowest p-8 lg:p-12 flex flex-col justify-center">
+<div class="w-full max-w-[400px] mx-auto flex flex-col gap-6">
+<!-- Segmented Tab Switch -->
+<div aria-label="Autentikasi" class="bg-surface-container-low border border-outline-variant p-1 rounded-xl grid grid-cols-2 gap-1" role="tablist">
+<button aria-selected="true" class="py-2.5 px-4 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg border border-outline-variant/60 transition-colors" role="tab" type="button">
+            Masuk
+          </button>
+<button aria-selected="false" class="py-2.5 px-4 rounded-lg text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-colors" role="tab" type="button">
+            Daftar Akun
+          </button>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-5" novalidate="">
+<!-- Username Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="username">
+              Username
+            </label>
+<input autocomplete="username" class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors" id="username" name="username" placeholder="Masukkan username Anda" type="text" value="anindya_putri"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Minimal 4 karakter dan harus unik
+            </span>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="password">
+              Password
+            </label>
+<div class="relative">
+<input autocomplete="current-password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-4 pr-11 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors" id="password" name="password" placeholder="Masukkan password Anda" type="password" value="••••••••"/>
+<button aria-label="Tampilkan atau sembunyikan password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary p-1 rounded-lg transition-colors flex items-center justify-center" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Minimal 8 karakter
+            </span>
+</div>
+<!-- Inline Error Alert Banner -->
+<div class="bg-error-container text-on-error-container border border-error/20 rounded-xl px-4 py-3 flex items-center gap-2.5" role="alert">
+<span class="material-symbols-outlined text-[20px] shrink-0">error</span>
+<span class="font-label-md text-label-md">Username atau password salah</span>
+</div>
+<!-- Primary Submit Button -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-5 rounded-xl transition-colors" type="submit">
+            Masuk
+          </button>
+</form>
+<!-- Bottom Helper Text -->
+<p class="text-center font-body-md text-body-md text-on-surface-variant">
+          Belum punya akun?
+          <a class="text-primary hover:text-primary-container font-label-lg text-label-lg transition-colors" href="#">
+            Daftar sekarang
+          </a>
+</p>
+</div>
+</section>
+</main>
+<script>
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+
+    if (toggleBtn && passwordInput && toggleIcon) {
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+  </script>
+</body></html>

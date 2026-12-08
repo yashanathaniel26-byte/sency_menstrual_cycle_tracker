@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sency — Catat Siklus Menstruasi</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#eddfe2",
+            "secondary-fixed-dim": "#d0c3c6",
+            "surface-variant": "#e4e2e2",
+            "secondary": "#655c5f",
+            "on-secondary-fixed-variant": "#4d4547",
+            "surface-container-low": "#f6f3f3",
+            "tertiary-container": "#1f8546",
+            "on-tertiary-container": "#f7fff3",
+            "outline-variant": "#dbc0c3",
+            "on-tertiary-fixed-variant": "#005226",
+            "on-primary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#ffb2bd",
+            "primary": "#9c3a4f",
+            "secondary-container": "#eddfe2",
+            "surface-tint": "#9f3c52",
+            "background": "#fcf9f9",
+            "on-error": "#ffffff",
+            "on-surface": "#1b1b1c",
+            "surface-container": "#f0eded",
+            "tertiary-fixed": "#96f8ab",
+            "primary-container": "#bb5267",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#6c6265",
+            "on-secondary-fixed": "#201a1c",
+            "inverse-on-surface": "#f3f0f0",
+            "primary-fixed": "#ffd9dd",
+            "on-tertiary-fixed": "#00210b",
+            "on-secondary": "#ffffff",
+            "outline": "#887274",
+            "surface": "#fcf9f9",
+            "on-primary-fixed-variant": "#80253b",
+            "on-primary-fixed": "#400013",
+            "inverse-surface": "#303031",
+            "on-background": "#1b1b1c",
+            "primary-fixed-dim": "#ffb2bd",
+            "tertiary": "#006b33",
+            "surface-container-high": "#eae7e7",
+            "on-surface-variant": "#554244",
+            "on-error-container": "#93000a",
+            "surface-dim": "#dcd9d9",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#fcf9f9",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#7adb91",
+            "surface-container-highest": "#e4e2e2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "gutter": "1.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased">
+<!-- Persistent Left Sidebar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Navigation -->
+<div class="space-y-6">
+<div class="px-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary">Sency</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Cycle &amp; Symptom Tracker</p>
+</div>
+</div>
+</div>
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg bg-primary-fixed text-primary font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Catat Siklus</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+<span>Catat Gejala</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Riwayat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Analisis &amp; Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Edukasi</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Footer -->
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<!-- User Profile Card -->
+<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2.5 mb-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-title-md text-title-md">
+              A
+            </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">@anindya</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[13px]">database</span>
+            Penyimpanan Lokal (MySQL)
+          </span>
+</div>
+<!-- Footer Actions -->
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-1.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:text-error transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+<span>Hapus Akun</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen p-8">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- Page Header -->
+<header class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Catat Siklus Menstruasi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tambahkan atau perbarui catatan periode menstruasi Anda.</p>
+</header>
+<!-- 2-Column Split Layout (38% Left Form / 62% Right Table) -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Card: Formulir Catatan Siklus (38% -> ~5 cols) -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Formulir Catatan Siklus</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed font-label-sm text-label-sm text-primary">
+              Input Baru
+            </span>
+</div>
+<form class="space-y-5" onsubmit="return false;">
+<!-- Date Input -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="tanggal-mulai">
+                Tanggal Mulai
+              </label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                  calendar_today
+                </span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" id="tanggal-mulai" type="text" value="12 Nov 2026"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Tidak boleh tanggal di masa depan</p>
+</div>
+<!-- Number Stepper: Durasi Menstruasi (Hari) -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="durasi-menstruasi">
+                Durasi Menstruasi (Hari)
+              </label>
+<div class="flex items-center gap-3">
+<button aria-label="Kurangi durasi" class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface hover:bg-primary-fixed hover:text-primary transition-colors" id="btn-minus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<input class="w-20 text-center py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-title-md text-title-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed" id="durasi-menstruasi" max="14" min="1" type="number" value="9"/>
+<button aria-label="Tambah durasi" class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface hover:bg-primary-fixed hover:text-primary transition-colors" id="btn-plus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rentang 1–14 hari</span>
+</div>
+<!-- Gentle Amber Info Banner -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-secondary-fixed border border-outline-variant text-on-secondary-fixed" id="figo-banner">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm">
+                  Catatan: Durasi lebih dari 8 hari melewati batas umum acuan FIGO.
+                </p>
+</div>
+</div>
+<!-- Flow Level Selector -->
+<div class="space-y-2">
+<span class="block font-label-lg text-label-lg text-on-surface">Tingkat Aliran</span>
+<div aria-label="Tingkat Aliran" class="grid grid-cols-3 gap-2.5" role="radiogroup">
+<button class="flow-pill flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" data-flow="LIGHT" type="button">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+<span class="font-label-md text-label-md text-center">LIGHT (Ringan)</span>
+</button>
+<button class="flow-pill flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-primary-fixed border border-primary text-primary font-semibold transition-colors" data-flow="MEDIUM" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="font-label-md text-label-md text-center">MEDIUM (Sedang)</span>
+</button>
+<button class="flow-pill flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" data-flow="HEAVY" type="button">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+<span class="font-label-md text-label-md text-center">HEAVY (Berat)</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 pt-1">
+<button class="flex-1 py-2.5 px-5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" type="submit">
+                Simpan Catatan
+              </button>
+<button class="py-2.5 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-primary-fixed hover:text-primary transition-colors" type="reset">
+                Reset / Batal
+              </button>
+</div>
+</form>
+<!-- Bottom Inline Warning Banner -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-secondary-fixed border border-outline-variant text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm">
+              Peringatan: Jarak siklus &lt; 15 atau &gt; 90 hari tetap tersimpan, namun tidak dipakai dalam perhitungan estimasi WMA.
+            </p>
+</div>
+</section>
+<!-- Right Card: Daftar Catatan Siklus (62% -> ~7 cols) -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Daftar Catatan Siklus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 5 catatan siklus terakhir</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">event_note</span>
+              5 Catatan
+            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant">
+<th class="py-3 pr-3 font-label-md text-label-md">Tanggal Mulai</th>
+<th class="py-3 px-3 font-label-md text-label-md">Tanggal Selesai (Otomatis)</th>
+<th class="py-3 px-3 font-label-md text-label-md">Durasi</th>
+<th class="py-3 px-3 font-label-md text-label-md">Tingkat Aliran</th>
+<th class="py-3 px-3 font-label-md text-label-md">Panjang Siklus (Otomatis)</th>
+<th class="py-3 pl-3 font-label-md text-label-md text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 pr-3 font-medium text-on-surface whitespace-nowrap">12 Nov 2026</td>
+<td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">16 Nov 2026</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">5 Hari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">
+                      MEDIUM
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">28 Hari</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Ubah catatan 12 Nov 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus catatan 12 Nov 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 pr-3 font-medium text-on-surface whitespace-nowrap">15 Okt 2026</td>
+<td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">19 Okt 2026</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">5 Hari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+                      HEAVY
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">29 Hari</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Ubah catatan 15 Okt 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus catatan 15 Okt 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 pr-3 font-medium text-on-surface whitespace-nowrap">16 Sep 2026</td>
+<td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">20 Sep 2026</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">5 Hari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">
+                      MEDIUM
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">28 Hari</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Ubah catatan 16 Sep 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus catatan 16 Sep 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 pr-3 font-medium text-on-surface whitespace-nowrap">19 Agu 2026</td>
+<td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">22 Agu 2026</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">4 Hari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                      LIGHT
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">27 Hari</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Ubah catatan 19 Agu 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus catatan 19 Agu 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 pr-3 font-medium text-on-surface whitespace-nowrap">23 Jul 2026</td>
+<td class="py-3.5 px-3 text-on-surface-variant whitespace-nowrap">27 Jul 2026</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">5 Hari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">
+                      MEDIUM
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">29 Hari</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Ubah catatan 23 Jul 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Hapus catatan 23 Jul 2026" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Corner Preview Modal Card: Konfirmasi Tanggal Duplikat -->
+<div aria-labelledby="modal-title" class="fixed bottom-6 right-6 w-96 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-lg z-40 space-y-4" id="duplicate-modal" role="dialog">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface" id="modal-title">Konfirmasi Tanggal Duplikat</h4>
+</div>
+<button aria-label="Tutup dialog" class="text-on-surface-variant hover:text-on-surface transition-colors" id="close-modal" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+      Catatan siklus pada tanggal <span class="font-medium text-on-surface">12 Nov 2026</span> sudah ada. Pilih Perbarui untuk menimpa catatan atau Batal.
+    </p>
+<div class="flex items-center justify-end gap-2.5 pt-1">
+<button class="py-2 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-primary-fixed hover:text-primary transition-colors" id="cancel-modal" type="button">
+        Batal
+      </button>
+<button class="py-2 px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" id="confirm-modal" type="button">
+        Perbarui
+      </button>
+</div>
+</div>
+<script>
+    (function () {
+      const durationInput = document.getElementById('durasi-menstruasi');
+      const btnMinus = document.getElementById('btn-minus');
+      const btnPlus = document.getElementById('btn-plus');
+      const figoBanner = document.getElementById('figo-banner');
+
+      function updateFigoBanner(val) {
+        if (val > 8) {
+          figoBanner.classList.remove('hidden');
+        } else {
+          figoBanner.classList.add('hidden');
+        }
+      }
+
+      btnMinus.addEventListener('click', () => {
+        const current = parseInt(durationInput.value, 10) || 1;
+        if (current > 1) {
+          durationInput.value = current - 1;
+          updateFigoBanner(current - 1);
+        }
+      });
+
+      btnPlus.addEventListener('click', () => {
+        const current = parseInt(durationInput.value, 10) || 1;
+        if (current < 14) {
+          durationInput.value = current + 1;
+          updateFigoBanner(current + 1);
+        }
+      });
+
+      durationInput.addEventListener('input', () => {
+        const val = parseInt(durationInput.value, 10) || 1;
+        updateFigoBanner(val);
+      });
+
+      const flowPills = document.querySelectorAll('.flow-pill');
+      flowPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          flowPills.forEach((p) => {
+            p.classList.remove('bg-primary-fixed', 'border-primary', 'text-primary', 'font-semibold');
+            p.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface-variant');
+            const icon = p.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          });
+          pill.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-on-surface-variant');
+          pill.classList.add('bg-primary-fixed', 'border-primary', 'text-primary', 'font-semibold');
+          const activeIcon = pill.querySelector('.material-symbols-outlined');
+          if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+        });
+      });
+
+      const modal = document.getElementById('duplicate-modal');
+      ['close-modal', 'cancel-modal', 'confirm-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            modal.classList.add('hidden');
+          });
+        }
+      });
+    })();
+  </script>
+</body></html>

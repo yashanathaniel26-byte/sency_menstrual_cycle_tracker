@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sency — Catat Gejala &amp; Suasana Hati</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#9f3c52",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e4e2e2",
+            "tertiary": "#006b33",
+            "tertiary-container": "#1f8546",
+            "on-secondary-fixed": "#201a1c",
+            "on-tertiary-fixed-variant": "#005226",
+            "secondary": "#655c5f",
+            "on-primary-container": "#fffbff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#7adb91",
+            "secondary-fixed": "#eddfe2",
+            "surface-container-highest": "#e4e2e2",
+            "surface-dim": "#dcd9d9",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#ffb2bd",
+            "on-secondary-fixed-variant": "#4d4547",
+            "outline": "#887274",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f6f3f3",
+            "on-secondary-container": "#6c6265",
+            "on-surface-variant": "#554244",
+            "outline-variant": "#dbc0c3",
+            "surface": "#fcf9f9",
+            "on-primary-fixed-variant": "#80253b",
+            "inverse-primary": "#ffb2bd",
+            "surface-container": "#f0eded",
+            "inverse-on-surface": "#f3f0f0",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#00210b",
+            "on-background": "#1b1b1c",
+            "primary": "#9c3a4f",
+            "primary-fixed": "#ffd9dd",
+            "on-surface": "#1b1b1c",
+            "inverse-surface": "#303031",
+            "tertiary-fixed": "#96f8ab",
+            "error-container": "#ffdad6",
+            "secondary-container": "#eddfe2",
+            "on-primary-fixed": "#400013",
+            "secondary-fixed-dim": "#d0c3c6",
+            "surface-container-high": "#eae7e7",
+            "on-tertiary-container": "#f7fff3",
+            "primary-container": "#bb5267",
+            "surface-bright": "#fcf9f9",
+            "on-primary": "#ffffff",
+            "background": "#fcf9f9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen">
+<!-- Persistent Left Sidebar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Navigation -->
+<div>
+<!-- Brand Header -->
+<div class="px-2 mb-8">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="spa" data-weight="fill" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary leading-none">Sency</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Cycle &amp; Symptom Tracker</p>
+</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Navigasi Utama" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month">calendar_month</span>
+<span>Catat Siklus</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg bg-primary-fixed text-primary dark:text-inverse-primary font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span>Catat Gejala</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span>Riwayat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+<span>Analisis &amp; Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span>Edukasi</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Footer: Profile Card & Actions -->
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<!-- User Profile Card -->
+<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-title-md text-title-md shrink-0">
+              A
+            </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">@anindya</p>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 mt-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]" data-icon="database">database</span>
+<span>Penyimpanan Lokal (MySQL)</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Footer Buttons -->
+<div class="space-y-1.5">
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+<span>Logout</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-label-lg text-label-lg text-error border border-outline-variant bg-surface-container-lowest hover:bg-error-container hover:text-on-error-container transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete_outline">delete_outline</span>
+<span>Hapus Akun</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen p-8">
+<div class="max-w-[1160px] mx-auto space-y-6">
+<!-- Page Header -->
+<header class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Catat Gejala &amp; Suasana Hati</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pantau gejala fisik harian dan perubahan suasana hati Anda.</p>
+</header>
+<!-- 2-Column Split Layout (40% Left Form / 60% Right Table) -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Card: Formulir Gejala Harian (5/12 ~ 41.6%) -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Formulir Gejala Harian</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Check-in Harian</span>
+</div>
+<form class="space-y-5" id="symptom-form" onsubmit="return false;">
+<!-- Date Input -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="tanggal-pencatatan">
+                Tanggal Pencatatan
+              </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5 pr-10 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors" id="tanggal-pencatatan" max="2026-12-07" type="date" value="2026-12-07"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="calendar_today">calendar_today</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tidak boleh tanggal di masa depan</p>
+</div>
+<!-- Symptom Type Selector -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface">Jenis Gejala</label>
+<div class="grid grid-cols-2 gap-2" id="symptom-chips">
+<button class="symptom-chip px-3 py-2 rounded-full border border-primary bg-primary-fixed text-primary font-label-md text-label-md font-semibold text-left transition-colors duration-150" data-symptom="Kram Perut" type="button">
+                  Kram Perut (Cramps)
+                </button>
+<button class="symptom-chip px-3 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:border-primary hover:bg-primary-fixed/40 text-left transition-colors duration-150" data-symptom="Sakit Kepala" type="button">
+                  Sakit Kepala (Headache)
+                </button>
+<button class="symptom-chip px-3 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:border-primary hover:bg-primary-fixed/40 text-left transition-colors duration-150" data-symptom="Lelah" type="button">
+                  Lelah (Fatigue)
+                </button>
+<button class="symptom-chip px-3 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:border-primary hover:bg-primary-fixed/40 text-left transition-colors duration-150" data-symptom="Kembung" type="button">
+                  Kembung (Bloating)
+                </button>
+<button class="symptom-chip px-3 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:border-primary hover:bg-primary-fixed/40 text-left transition-colors duration-150" data-symptom="Nyeri Punggung" type="button">
+                  Nyeri Punggung (Back Pain)
+                </button>
+<button class="symptom-chip px-3 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:border-primary hover:bg-primary-fixed/40 text-left transition-colors duration-150" data-symptom="Mual" type="button">
+                  Mual (Nausea)
+                </button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Boleh mencatat lebih dari satu gejala berbeda pada tanggal yang sama.</p>
+</div>
+<!-- Severity Scale (1-5) -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface">Tingkat Keparahan</label>
+<div class="grid grid-cols-5 gap-2" id="severity-scale">
+<button class="severity-btn py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary transition-colors" data-severity="1" type="button">1</button>
+<button class="severity-btn py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary transition-colors" data-severity="2" type="button">2</button>
+<button class="severity-btn py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary transition-colors" data-severity="3" type="button">3</button>
+<button class="severity-btn py-2 rounded-full border border-primary bg-primary text-on-primary font-label-lg text-label-lg font-semibold transition-colors" data-severity="4" type="button">4</button>
+<button class="severity-btn py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:border-primary transition-colors" data-severity="5" type="button">5</button>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>1 (Sangat Ringan)</span>
+<span>5 (Sangat Berat)</span>
+</div>
+</div>
+<!-- Mood Selector -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface">Suasana Hati</label>
+<div class="grid grid-cols-3 gap-2.5" id="mood-selector">
+<button class="mood-btn flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors" data-mood="Senang" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<span class="font-label-md text-label-md">Senang (Happy)</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border border-primary bg-primary-fixed text-primary font-semibold transition-colors" data-mood="Netral" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="sentiment_neutral">sentiment_neutral</span>
+<span class="font-label-md text-label-md">Netral (Neutral)</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary transition-colors" data-mood="Sedih" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="sentiment_dissatisfied">sentiment_dissatisfied</span>
+<span class="font-label-md text-label-md">Sedih (Sad)</span>
+</button>
+</div>
+</div>
+<!-- Inline Validation Error Preview Banner -->
+<div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-error-container text-on-error-container border border-error/20" role="alert">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" data-icon="error">error</span>
+<p class="font-body-sm text-body-sm">
+                Gejala Kram Perut sudah dicatat pada tanggal tersebut. Pilih gejala lain atau ubah catatan yang ada.
+              </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 pt-1">
+<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-2.5 px-5 rounded-lg transition-colors duration-200" type="submit">
+                Simpan Gejala
+              </button>
+<button class="px-5 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-lg text-label-lg transition-colors duration-200" id="reset-btn" type="button">
+                Reset
+              </button>
+</div>
+</form>
+</section>
+<!-- Right Card: Daftar Gejala Tercatat (7/12 ~ 58.3%) -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Daftar Gejala Tercatat</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">6 catatan gejala terbaru tersimpan</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="filter_list">filter_list</span>
+<span>Desember 2026</span>
+</span>
+</div>
+<!-- Clean Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 pr-3 font-medium">Tanggal</th>
+<th class="py-3 px-3 font-medium">Jenis Gejala</th>
+<th class="py-3 px-3 font-medium">Keparahan</th>
+<th class="py-3 px-3 font-medium">Suasana Hati</th>
+<th class="py-3 pl-3 text-right font-medium">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">7 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Kram Perut</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 80%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">4/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_neutral">sentiment_neutral</span>
+<span>Netral</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">7 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Lelah</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">3/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_neutral">sentiment_neutral</span>
+<span>Netral</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">6 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Sakit Kepala</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 40%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">2/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<span>Senang</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">6 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Kembung</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 40%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">2/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+<span>Senang</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">4 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Nyeri Punggung</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">3/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_dissatisfied">sentiment_dissatisfied</span>
+<span>Sedih</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-3 whitespace-nowrap text-on-surface font-medium">2 Des 2026</td>
+<td class="py-3.5 px-3 text-on-surface">Mual</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 20%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">1/5</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="sentiment_neutral">sentiment_neutral</span>
+<span>Netral</span>
+</span>
+</td>
+<td class="py-3.5 pl-3 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary font-label-md text-label-md transition-colors" title="Ubah" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+<span>Ubah</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" title="Hapus" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span>
+<span>Hapus</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+    // Interactive Symptom Chips
+    const symptomChips = document.querySelectorAll('.symptom-chip');
+    symptomChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        symptomChips.forEach((c) => {
+          c.classList.remove('border-primary', 'bg-primary-fixed', 'text-primary', 'font-semibold');
+          c.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        });
+        chip.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        chip.classList.add('border-primary', 'bg-primary-fixed', 'text-primary', 'font-semibold');
+      });
+    });
+
+    // Interactive Severity Scale
+    const severityBtns = document.querySelectorAll('.severity-btn');
+    severityBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        severityBtns.forEach((b) => {
+          b.classList.remove('border-primary', 'bg-primary', 'text-on-primary', 'font-semibold');
+          b.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        });
+        btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        btn.classList.add('border-primary', 'bg-primary', 'text-on-primary', 'font-semibold');
+      });
+    });
+
+    // Interactive Mood Selector
+    const moodBtns = document.querySelectorAll('.mood-btn');
+    moodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moodBtns.forEach((b) => {
+          b.classList.remove('border-primary', 'bg-primary-fixed', 'text-primary', 'font-semibold');
+          b.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        });
+        btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        btn.classList.add('border-primary', 'bg-primary-fixed', 'text-primary', 'font-semibold');
+      });
+    });
+  </script>
+</body></html>

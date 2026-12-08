@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sency — Analisis, Statistik &amp; Pola Siklus</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#887274",
+            "on-secondary-fixed": "#201a1c",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#7adb91",
+            "error": "#ba1a1a",
+            "surface-container-high": "#eae7e7",
+            "on-background": "#1b1b1c",
+            "on-primary-container": "#fffbff",
+            "on-primary-fixed-variant": "#80253b",
+            "secondary-fixed-dim": "#d0c3c6",
+            "inverse-on-surface": "#f3f0f0",
+            "primary-fixed": "#ffd9dd",
+            "on-surface": "#1b1b1c",
+            "surface-container": "#f0eded",
+            "surface-bright": "#fcf9f9",
+            "surface-tint": "#9f3c52",
+            "secondary": "#655c5f",
+            "inverse-primary": "#ffb2bd",
+            "on-tertiary-container": "#f7fff3",
+            "on-primary-fixed": "#400013",
+            "on-surface-variant": "#554244",
+            "primary-container": "#bb5267",
+            "on-tertiary-fixed-variant": "#005226",
+            "on-secondary-container": "#6c6265",
+            "primary-fixed-dim": "#ffb2bd",
+            "surface-container-highest": "#e4e2e2",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#96f8ab",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#00210b",
+            "tertiary-container": "#1f8546",
+            "on-secondary-fixed-variant": "#4d4547",
+            "on-error-container": "#93000a",
+            "surface-dim": "#dcd9d9",
+            "tertiary": "#006b33",
+            "surface-container-low": "#f6f3f3",
+            "surface": "#fcf9f9",
+            "inverse-surface": "#303031",
+            "secondary-container": "#eddfe2",
+            "surface-variant": "#e4e2e2",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary": "#9c3a4f",
+            "background": "#fcf9f9",
+            "outline-variant": "#dbc0c3",
+            "secondary-fixed": "#eddfe2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased">
+<div class="min-h-screen flex">
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<div class="px-3 mb-8">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary tracking-tight">Sency</h1>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Cycle &amp; Symptom Tracker</p>
+</div>
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Catat Siklus</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+<span>Catat Gejala</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Riwayat</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg bg-primary-fixed text-primary dark:text-inverse-primary font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span>Analisis &amp; Statistik</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary-fixed dark:hover:bg-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Edukasi</span>
+</a>
+</nav>
+</div>
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<div class="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-title-md text-title-md shrink-0">
+                A
+              </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">@anindya</p>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+                  Penyimpanan Lokal (MySQL)
+                </span>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant hover:bg-primary-fixed hover:text-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-label-lg font-label-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">delete_outline</span>
+<span>Hapus Akun</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 ml-60 min-w-0">
+<div class="max-w-[1200px] mx-auto px-8 py-8 space-y-6">
+<header class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Analisis, Statistik &amp; Pola Siklus</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Ringkasan estimasi siklus, parameter acuan FIGO, serta tren gejala dan suasana hati Anda.
+          </p>
+</header>
+<section aria-label="Penafian Medis" class="rounded-xl bg-secondary-fixed border border-outline-variant px-5 py-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold">Penafian:</span> Hasil estimasi WMA, statistik parameter FIGO, dan penanda pola bersifat informatif berdasarkan catatan pribadi Anda—bukan diagnosis medis, rekomendasi pengobatan, atau penentuan masa subur/kontrasepsi.
+          </p>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between"><div><div class="flex flex-wrap items-center justify-between gap-2 mb-4"><h3 class="font-title-lg text-title-lg text-on-surface">Estimasi Siklus Berikutnya (WMA)</h3><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">Data Belum Cukup</span></div><div class="flex items-start gap-4 mb-5"><div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-[22px]">calendar_today</span></div><p class="font-body-md text-body-md text-on-surface-variant">Estimasi WMA membutuhkan minimal 4 catatan siklus menstruasi (setara 3 panjang siklus valid dengan jarak 15–90 hari). Saat ini baru tersedia 2 catatan siklus.</p></div><div class="mb-5"><div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant mb-1.5"><span>Progres Catatan</span><span class="font-semibold text-on-surface">2 dari 4 catatan siklus</span></div><div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 50%;"></div></div></div></div><div class="pt-3 border-t border-outline-variant"><a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200" href="#">+ Catat Siklus Sekarang</a></div></article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between"><div><div class="flex flex-wrap items-center justify-between gap-2 mb-4"><h3 class="font-title-lg text-title-lg text-on-surface">Penanda Pola Tidak Biasa (Parameter FIGO)</h3><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">Menunggu Data</span></div><div class="flex items-start gap-4 py-3"><div class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0"><span class="material-symbols-outlined text-[22px]">hourglass_empty</span></div><p class="font-body-md text-body-md text-on-surface-variant">Evaluasi penanda pola berdasarkan parameter FIGO akan muncul secara otomatis setelah catatan siklus yang mencukupi tersedia.</p></div></div><p class="font-body-sm text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Penanda ini hanya merujuk pada parameter umum FIGO dan bukan merupakan diagnosis medis.</p></article>
+</section>
+<section aria-label="Statistik Parameter FIGO" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<p class="font-label-md text-label-md text-on-surface-variant">Rata-rata Panjang Siklus</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">—</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Acuan FIGO: 24–38 hari</p>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<p class="font-label-md text-label-md text-on-surface-variant">Variasi / Spread Siklus</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">—</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Rentang Min 26 – Maks 37 hari</p>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<p class="font-label-md text-label-md text-on-surface-variant">Rata-rata Durasi Haid</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">—</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Acuan FIGO: ≤ 8 hari</p>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<p class="font-label-md text-label-md text-on-surface-variant">Keteraturan Siklus</p>
+<p class="font-headline-md text-headline-md text-primary mt-2">—</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Berdasarkan aturan FIGO</p>
+</article>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+<article class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<div class="flex items-center justify-between gap-2 mb-4">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Tren Panjang Siklus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Area hijau menunjukkan rentang acuan normal FIGO (24–38 hari)</p>
+</div>
+</div>
+<div class="relative h-64 w-full"><div class="h-full w-full rounded-xl bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center text-center p-6 gap-2"><div class="w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">show_chart</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Grafik tren panjang siklus akan muncul setelah minimal 2 panjang siklus valid tersedia.</p></div></div>
+</article>
+<article class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-4">Frekuensi Gejala &amp; Mood</h3>
+<div class="relative h-44 w-full">
+<canvas id="symptomFreqChart"></canvas>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Ringkasan Mood</p>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-2 rounded-lg bg-surface-container-low">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Senang</p>
+<p class="font-title-md text-title-md text-on-surface">48%</p>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Netral</p>
+<p class="font-title-md text-title-md text-on-surface">35%</p>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sedih</p>
+<p class="font-title-md text-title-md text-on-surface">17%</p>
+</div>
+</div>
+</div>
+</article>
+<article class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-4">Distribusi Tingkat Aliran</h3>
+<div class="relative h-48 w-full flex items-center justify-center">
+<canvas id="flowDistChart"></canvas>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant space-y-2">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed"></span>Ringan
+                </span>
+<span class="font-medium text-on-surface">30%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>Sedang
+                </span>
+<span class="font-medium text-on-surface">45%</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Berat
+                </span>
+<span class="font-medium text-on-surface">25%</span>
+</div>
+</div>
+</article>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="mb-5">
+<h3 class="font-title-lg text-title-lg text-on-surface">Pola Gejala &amp; Suasana Hati per Fase Siklus (Informatif)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Rangkuman gejala yang paling sering tercatat dan suasana hati dominan di setiap fase.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-primary">Fase Menstruasi</span>
+<span class="material-symbols-outlined text-[18px] text-primary">water_drop</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gejala Terbanyak</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Kram Perut, Lelah</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Suasana Hati Dominan</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface">
+                  Netral / Sedih
+                </span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-primary">Fase Folikuler</span>
+<span class="material-symbols-outlined text-[18px] text-primary">wb_sunny</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gejala Terbanyak</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Ringan / Tidak ada</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Suasana Hati Dominan</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed font-label-md text-label-md text-on-tertiary-fixed-variant">
+                  Senang
+                </span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-primary">Fase Pertengahan Siklus</span>
+<span class="material-symbols-outlined text-[18px] text-primary">flare</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gejala Terbanyak</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Kembung ringan</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Suasana Hati Dominan</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed font-label-md text-label-md text-on-tertiary-fixed-variant">
+                  Senang
+                </span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-primary">Fase Luteal</span>
+<span class="material-symbols-outlined text-[18px] text-primary">nights_stay</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gejala Terbanyak</p>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Sakit Kepala, Lelah</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Suasana Hati Dominan</p>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface">
+                  Netral
+                </span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    const figoBandPlugin = {
+      id: 'figoBand',
+      beforeDatasetsDraw(chart) {
+        const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+        const yTop = y.getPixelForValue(38);
+        const yBottom = y.getPixelForValue(24);
+        ctx.save();
+        ctx.fillStyle = 'rgba(150, 248, 171, 0.22)';
+        ctx.fillRect(left, yTop, right - left, yBottom - yTop);
+        ctx.restore();
+      }
+    };
+
+    new Chart(document.getElementById('cycleTrendChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026', 'Nov 2026'],
+        datasets: [{
+          label: 'Panjang Siklus (Hari)',
+          data: [28, 37, 26, 27, 29],
+          borderColor: '#9c3a4f',
+          backgroundColor: '#9c3a4f',
+          borderWidth: 2.5,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#9c3a4f',
+          pointBorderWidth: 2.5,
+          tension: 0.25
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1b1b1c',
+            padding: 10,
+            cornerRadius: 8
+          }
+        },
+        scales: {
+          y: {
+            min: 20,
+            max: 42,
+            ticks: { stepSize: 4, color: '#554244', font: { family: 'Inter', size: 11 } },
+            grid: { color: '#eddfe2' }
+          },
+          x: {
+            ticks: { color: '#554244', font: { family: 'Inter', size: 11 } },
+            grid: { display: false }
+          }
+        }
+      },
+      plugins: [figoBandPlugin]
+    });
+
+    new Chart(document.getElementById('symptomFreqChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Kram Perut', 'Lelah', 'Sakit Kepala', 'Kembung'],
+        datasets: [{
+          label: 'Jumlah Catatan',
+          data: [14, 11, 8, 6],
+          backgroundColor: '#bb5267',
+          borderRadius: 6,
+          barThickness: 16
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { stepSize: 5, color: '#554244', font: { family: 'Inter', size: 11 } },
+            grid: { color: '#eddfe2' }
+          },
+          y: {
+            ticks: { color: '#1b1b1c', font: { family: 'Inter', size: 12 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('flowDistChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Ringan', 'Sedang', 'Berat'],
+        datasets: [{
+          data: [30, 45, 25],
+          backgroundColor: ['#ffd9dd', '#bb5267', '#9c3a4f'],
+          borderColor: '#ffffff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '66%',
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+  </script>
+</body></html>
